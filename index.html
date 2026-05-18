@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chainsaw Stream // Sigma Elite</title>
+    <style>
+        /* Global Structural Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 1.5px;
+        }
+
+        /* High-End Cyberpunk / Industrial Dark Aesthetic */
+        body { 
+            background-color: #030303; 
+            color: #ffffff; 
+            text-align: center; 
+            padding: 40px 20px;
+            background-image: 
+                linear-gradient(rgba(255, 30, 39, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 30, 39, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-attachment: fixed;
+        }
+
+        /* Crimson Warning Logo */
+        .logo { 
+            color: #ff1e27; 
+            font-size: 54px; 
+            text-shadow: 4px 4px 0px #000, -1px -1px 0px #444;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-family: sans-serif;
+            font-size: 11px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+        }
+
+        /* Sharp, High-Tech Search Engine Box */
+        .search-container {
+            margin-bottom: 40px;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 600px;
+            padding: 16px 28px;
+            background-color: #0a0a0a;
+            border: 2px solid #ff1e27;
+            border-radius: 0px; 
+            color: #fff;
+            font-family: sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 30, 39, 0.1);
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 30px rgba(255, 30, 39, 0.45);
+            border-color: #ffffff;
+            background-color: #0f0f0f;
+        }
+
+        /* Cinematic Framework for the Main Video Deck */
+        .player-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            background-color: #000;
+            padding: 5px;
+            border: 2px solid #1a1a1a;
+            box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.95);
+        }
+
+        video { 
+            width: 100%; 
+            display: block;
+            border-bottom: 4px solid #ff1e27;
+            background-color: #000;
+        }
+
+        /* Real-Time System Tracker Status Bar */
+        .status-bar {
+            background: #0a0a0a;
+            border-left: 4px solid #ff1e27;
+            padding: 12px 20px;
+            text-align: left;
+            margin-top: 10px;
+            font-family: sans-serif;
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .status-bar span {
+            color: #ff1e27;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            margin-top: 60px;
+            font-size: 28px;
+            text-align: left;
+            max-width: 1050px;
+            margin-left: auto;
+            margin-right: auto;
+            border-left: 6px solid #ff1e27;
+            padding-left: 15px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #000;
+        }
+        
+        /* Grid Layout Configuration */
+        .grid { 
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px; 
+            max-width: 1050px;
+            margin: 25px auto; 
+        }
+
+        /* Premium Angular Card Structure */
+        .card { 
+            cursor: pointer; 
+            background: #0a0a0a; 
+            border: 1px solid #1f1f1f;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-align: left;
+        }
+
+        /* Abstract Red/Black Gradient representing high-speed raw power */
+        .thumbnail {
+            width: 100%;
+            height: 145px;
+            background: linear-gradient(145deg, #1a0304 0%, #080808 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border-bottom: 2px solid #151515;
+            transition: all 0.4s ease;
+        }
+
+        .card-info {
+            padding: 18px;
+            background: #080808;
+            border-top: 1px solid #111;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #999;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        /* Ultra Premium Sigma Acceleration State */
+        .card:hover { 
+            transform: translateY(-8px);
+            border-color: #ff1e27;
+            box-shadow: 0px 12px 30px rgba(255, 30, 39, 0.3);
+        }
+        
+        .card:hover .thumbnail {
+            background: linear-gradient(145deg, #ff1e27 0%, #300002 100%);
+            border-bottom-color: #ff1e27;
+            transform: scale(1.02);
+        }
+
+        .card:hover .card-title {
+            color: #ffffff;
+        }
+
+        /* Safe Fallback utility */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo">🪓 CHAINSAW STREAM</div>
+    <div class="subtitle">SYSTEM DEPLOYED // INDEPENDENT MINDSET</div>
+    
+    <div class="search-container">
+        <input type="text" id="searchBar" class="search-input" placeholder="RUN SYSTEM QUERY..." onkeyup="filterMovies()">
+    </div>
+    
+    <div class="player-wrapper">
+        <video id="player" controls>
+            <source id="videoSource" src="" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="status-bar">CORE STATUS: <span id="currentStatus">SYSTEM IDLE // AWAITING COMMAND</span></div>
+    </div>
+
+    <h2>SECURE REPOSITORY</h2>
+    
+    <div class="grid" id="movieGrid">
+        
+        <div class="card" onclick="play('https://archive.org/download/berserk-eclipse.1920x1080/berserk-eclipse.1920x1080.mp4', 'Berserk Eclipse')">
+            <div class="thumbnail">🩸</div>
+            <div class="card-info">
+                <div class="card-title">Berserk Eclipse</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="play('https://commondatast
